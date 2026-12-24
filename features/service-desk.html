@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIT Pani Alert | Smart Water Management</title><link rel="stylesheet" href="features.css"></head><body>
+<header class="topbar"><a class="brand" href="../index.html"><span class="sit-blue">SIT</span> <span class="pani-green">Pani Alert</span></a><nav class="main-nav">
+<a href="../index.html">Home</a><a href="../booking/index.html">Book Tanker</a><a href="../Report%20Issue/index.html">Report Issue</a><a href="schedule.html">Smart Features</a><a href="../admin/index.html">Admin</a></nav></header>
+<main class="page-wrap">
+<section class="hero"><div class="eyebrow">ADMIN SERVICE DESK</div><h1>Bookings & Complaint Management</h1><p>Review saved bookings and reports, and update their progress. This demo uses browser storage and has no sign-in or shared server database.</p></section>
+<div class="grid" id="summary"></div>
+<div class="section-title"><h2>Tanker bookings</h2><p>Update each booking status as the service team processes it.</p></div>
+<div class="card table-wrap"><table class="data-table"><thead><tr><th>ID</th><th>Customer</th><th>Area</th><th>Date</th><th>Status</th><th>Update</th></tr></thead><tbody id="bookingRows"></tbody></table></div>
+<div class="section-title"><h2>Issue reports</h2><p>Review complaints and change their status.</p></div>
+<div class="card table-wrap"><table class="data-table"><thead><tr><th>ID</th><th>Customer</th><th>Issue</th><th>Area</th><th>Status</th><th>Update</th></tr></thead><tbody id="reportRows"></tbody></table></div>
+</main><footer class="site-footer">SIT Pani Alert · Water Management System Karachi</footer>
+<script src="features.js"></script>
+<script>
+const escText=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const statuses=["Pending","Confirmed","In Progress","Completed","Cancelled"];
+function renderDesk(){
+ const bookings=readBookings(), reports=readReports();
+ document.getElementById("summary").innerHTML=[["Bookings",bookings.length],["Open complaints",reports.filter(x=>(x.status||"Pending")!=="Resolved").length],["Completed bookings",bookings.filter(x=>x.status==="Completed").length]].map(x=>`<article class="card"><p>${x[0]}</p><div class="metric">${x[1]}</div></article>`).join("");
+ document.getElementById("bookingRows").innerHTML=bookings.length?bookings.map(b=>`<tr><td>#${escText(b.id)}</td><td>${escText(b.name)}</td><td>${escText(b.area)}</td><td>${escText(b.date)}</td><td><span class="pill">${escText(b.status||"Pending")}</span></td><td><select data-booking="${escText(b.id)}">${statuses.map(x=>`<option ${x===(b.status||"Pending")?"selected":""}>${x}</option>`).join("")}</select></td></tr>`).join(""):'<tr><td colspan="6">No bookings saved yet.</td></tr>';
+ document.getElementById("reportRows").innerHTML=reports.length?reports.map(r=>`<tr><td>#${escText(r.id)}</td><td>${escText(r.name)}</td><td>${escText(r.problem)}</td><td>${escText(r.area)}</td><td><span class="pill">${escText(r.status||"Pending")}</span></td><td><select data-report="${escText(r.id)}">${["Pending","Under Review","In Progress","Resolved","Rejected"].map(x=>`<option ${x===(r.status||"Pending")?"selected":""}>${x}</option>`).join("")}</select></td></tr>`).join(""):'<tr><td colspan="6">No reports saved yet.</td></tr>';
+ document.querySelectorAll("[data-booking]").forEach(el=>el.onchange=()=>{const list=readBookings();const b=list.find(x=>String(x.id)===el.dataset.booking);if(b){b.status=el.value;store.set("bookings",list);addNotification("Booking status updated","Booking #"+b.id+" is now "+b.status+".");renderDesk();}});
+ document.querySelectorAll("[data-report]").forEach(el=>el.onchange=()=>{const list=readReports();const r=list.find(x=>String(x.id)===el.dataset.report);if(r){r.status=el.value;store.set("reports",list);addNotification("Complaint status updated","Report #"+r.id+" is now "+r.status+".");renderDesk();}});
+}
+renderDesk();
+</script>
+<script>
+(() => {
+  const areaNames=["Gulshan-e-Iqbal","North Nazimabad","Federal B Area","Malir","Korangi","Orangi Town","Landhi","Saddar","Surjani Town"];
+  const mapUrl=n=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(n+", Karachi, Pakistan");
+  const decorate=()=>{
+    document.querySelectorAll("strong,h2,h3,h4,.pill,label,p,span,a").forEach(el=>{
+      if(el.closest("a")||el.dataset.mapDecorated||el.children.length)return;
+      const n=el.textContent.trim().replace(/\s+/g," ");
+      if(!areaNames.includes(n))return;
+      el.dataset.mapDecorated="1";
+      const a=document.createElement("a");a.href=mapUrl(n);a.target="_blank";a.rel="noopener";
+      a.className="location-map-link";a.textContent="View Map ↗";a.setAttribute("aria-label","Open "+n+" in Google Maps");
+      el.insertAdjacentElement("afterend",a);
+    });
+  };
+  document.querySelectorAll(".nav,.main-nav").forEach(nav=>{
+    const isMainNav=nav.classList.contains("main-nav");
+    const host=isMainNav?(nav.closest(".topbar")||nav.parentElement):nav;
+    if(host&&!host.querySelector(".menu-toggle")){
+      const b=document.createElement("button");b.className="menu-toggle";b.type="button";
+      b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Toggle navigation");
+      b.innerHTML="<span></span><span></span><span></span>";
+      b.addEventListener("click",()=>{const open=host.classList.toggle("menu-open");b.setAttribute("aria-expanded",String(open));});
+      host.appendChild(b);
+    }
+  });
+  decorate();new MutationObserver(decorate).observe(document.body,{childList:true,subtree:true});
+  if(!document.querySelector(".sit-footer")){
+    const f=document.createElement("footer");f.className="sit-footer";
+    f.innerHTML='<div class="footer-brand">SIT <span>Pani Alert</span></div><p>Smart water updates, location access and community reporting for Karachi.</p><div class="footer-credit">UI / project reference credit: <strong>SMIT — Saylani Mass IT Training</strong></div><small>© '+new Date().getFullYear()+' SIT Pani Alert. Student project; not an official SMIT or utility service.</small>';
+    document.body.appendChild(f);
+  }
+})();
+</script>
+
+</body></html>

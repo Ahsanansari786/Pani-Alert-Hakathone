@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIT Pani Alert | Smart Water Management</title><link rel="stylesheet" href="features.css"></head><body>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="sit-blue">SIT</span> <span class="pani-green">Pani Alert</span></a>
+  <nav class="main-nav">
+    <a href="../index.html">Home</a>
+    <a href="../booking/index.html">Book Tanker</a>
+    <a href="../Report%20Issue/index.html">Report Issue</a>
+    <a href="../alert/index.html">Alerts</a>
+    <a href="../admin/index.html">Admin</a><a href="service-desk.html">Service Desk</a>
+  </nav>
+</header>
+<main class="page-wrap"><section class="hero"><div class="eyebrow">BOOKING STATUS</div><h1>Track Your Water Tanker</h1><p>Look up your saved booking and view its current recorded status.</p></section>
+<div class="section-title"><h2>Find your tanker booking</h2><p>Enter the booking ID shown in your booking history.</p></div>
+<div class="card"><div class="form-grid"><div class="field"><label for="bookingId">Booking ID</label><input id="bookingId" type="text" placeholder="Enter booking ID"></div></div><div class="actions"><button class="btn" id="trackBtn">Track booking</button><a class="btn secondary" href="../booking/index.html">Create a booking</a></div><div id="trackResult" class="note">Your booking details will appear here.</div></div>
+<div class="section-title"><h2>Recent bookings</h2></div><div id="recentBookings" class="list"></div>
+</main>
+<footer class="site-footer">SIT Pani Alert · Water Management System Karachi</footer><script src="features.js"></script><script>
+function showBooking(b){const r=document.getElementById("trackResult");if(!b){r.textContent="No booking found. Check the ID and try again.";return;}r.innerHTML=`<div class="card" style="margin-top:14px"><h3>Booking #${esc(b.id)}</h3><p>Customer: ${esc(b.name)} · Area: ${esc(b.area)}</p><p>Delivery: ${esc(b.date)} · ${esc(b.time)}</p><p>Status: <span class="pill warn">${esc(b.status||"Pending")}</span></p><p class="note">Status is based on the booking record saved in this browser. Dispatch updates must be entered by an administrator.</p></div>`;}
+document.getElementById("trackBtn").onclick=()=>{const id=document.getElementById("bookingId").value.trim();showBooking(readBookings().find(b=>String(b.id)===id));};
+const list=document.getElementById("recentBookings"),bs=readBookings();list.innerHTML=bs.length?bs.slice(0,8).map(b=>`<div class="list-item"><div><strong>Booking #${esc(b.id)}</strong><p>${esc(b.area)} · ${esc(b.date)}</p></div><button class="btn secondary" data-id="${esc(b.id)}">Track</button></div>`).join(""):'<div class="card"><p>No bookings saved in this browser yet.</p></div>';
+list.querySelectorAll("button").forEach(btn=>btn.onclick=()=>{document.getElementById("bookingId").value=btn.dataset.id;showBooking(bs.find(b=>String(b.id)===btn.dataset.id));});
+</script>
+<script>
+(() => {
+  const areaNames=["Gulshan-e-Iqbal","North Nazimabad","Federal B Area","Malir","Korangi","Orangi Town","Landhi","Saddar","Surjani Town"];
+  const mapUrl=n=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(n+", Karachi, Pakistan");
+  const decorate=()=>{
+    document.querySelectorAll("strong,h2,h3,h4,.pill,label,p,span,a").forEach(el=>{
+      if(el.closest("a")||el.dataset.mapDecorated||el.children.length)return;
+      const n=el.textContent.trim().replace(/\s+/g," ");
+      if(!areaNames.includes(n))return;
+      el.dataset.mapDecorated="1";
+      const a=document.createElement("a");a.href=mapUrl(n);a.target="_blank";a.rel="noopener";
+      a.className="location-map-link";a.textContent="View Map ↗";a.setAttribute("aria-label","Open "+n+" in Google Maps");
+      el.insertAdjacentElement("afterend",a);
+    });
+  };
+  document.querySelectorAll(".nav,.main-nav").forEach(nav=>{
+    const isMainNav=nav.classList.contains("main-nav");
+    const host=isMainNav?(nav.closest(".topbar")||nav.parentElement):nav;
+    if(host&&!host.querySelector(".menu-toggle")){
+      const b=document.createElement("button");b.className="menu-toggle";b.type="button";
+      b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Toggle navigation");
+      b.innerHTML="<span></span><span></span><span></span>";
+      b.addEventListener("click",()=>{const open=host.classList.toggle("menu-open");b.setAttribute("aria-expanded",String(open));});
+      host.appendChild(b);
+    }
+  });
+  decorate();new MutationObserver(decorate).observe(document.body,{childList:true,subtree:true});
+  if(!document.querySelector(".sit-footer")){
+    const f=document.createElement("footer");f.className="sit-footer";
+    f.innerHTML='<div class="footer-brand">SIT <span>Pani Alert</span></div><p>Smart water updates, location access and community reporting for Karachi.</p><div class="footer-credit">UI / project reference credit: <strong>SMIT — Saylani Mass IT Training</strong></div><small>© '+new Date().getFullYear()+' SIT Pani Alert. Student project; not an official SMIT or utility service.</small>';
+    document.body.appendChild(f);
+  }
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SIT Pani Alert | Smart Water Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <section>
+        <nav class="nav">
+
+            <h1><span class="sit-blue">SIT</span> <span class="pani-green">Pani Alert</span></h1>
+
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../booking/index.html">Book Tanker</a></li>
+                <li><a href="#">Report Issue</a></li>
+                <li><a href="../alert/index.html">Alerts</a></li>
+                <li><a href="../admin/index.html">Admin</a></li>
+                <li><a href="../features/schedule.html">Smart Features</a></li>
+                <li><a href="../features/service-desk.html">Service Desk</a></li>
+            </ul>
+
+        </nav>
+    </section>
+
+
+    <!-- Report Problem Section -->
+    <section class="report-section">
+
+        <div class="report-container">
+
+            <div class="report-heading">
+
+                <span>WATER COMPLAINT</span>
+
+                <h1>Report a Water Problem</h1>
+
+                <p>
+                    Facing any water-related issue? Submit your complaint
+                    and help us improve water services in your area.
+                </p>
+
+            </div>
+
+
+            <!-- Report Form -->
+            <form class="report-form" id="reportForm">
+
+                <!-- Name & Phone -->
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="fullName">Full Name</label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phone">Phone Number</label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="03XXXXXXXXX"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Area & Address -->
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="area">Area / Town</label>
+
+                        <input
+                            type="text"
+                            id="area"
+                            placeholder="Enter your area"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="address">Street Address</label>
+
+                        <input
+                            type="text"
+                            id="address"
+                            placeholder="Enter your complete address"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Problem & Priority -->
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="problem">Problem Type</label>
+
+                        <select id="problem" required>
+
+                            <option value="">Select Problem</option>
+
+                            <option value="Water Shortage">Water Shortage</option>
+
+                            <option value="Water Leakage">Water Leakage</option>
+
+                            <option value="Dirty Water Supply">Dirty Water Supply</option>
+
+                            <option value="Low Water Pressure">Low Water Pressure</option>
+
+                            <option value="No Water Supply">No Water Supply</option>
+
+                            <option value="Pipeline Damage">Pipeline Damage</option>
+
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="priority">Problem Priority</label>
+
+                        <select id="priority" required>
+
+                            <option value="">Select Priority</option>
+
+                            <option value="Low">Low</option>
+
+                            <option value="Medium">Medium</option>
+
+                            <option value="High">High</option>
+
+                            <option value="Urgent">Urgent</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Description -->
+                <div class="form-group">
+
+                    <label for="description">Problem Description</label>
+
+                    <textarea
+                        id="description"
+                        rows="5"
+                        placeholder="Describe your water problem in detail..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- Date -->
+                <div class="form-group">
+
+                    <label for="date">Problem Date</label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Submit Button -->
+                <button
+                    type="submit"
+                    class="report-btn"
+                    id="submitBtn"
+                >
+                    Submit Complaint →
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- Report History Section -->
+    <section class="history-section">
+
+        <div class="history-container">
+
+            <!-- History Heading -->
+            <div class="history-heading">
+
+                <div>
+
+                    <span>COMPLAINT RECORDS</span>
+
+                    <h2>Reported Problems History</h2>
+
+                    <p>
+                        Manage all your reported water problems.
+                    </p>
+
+                </div>
+
+
+                <!-- Total Reports -->
+                <div class="total-reports">
+
+                    <h2 id="totalReports">0</h2>
+
+                    <span>Total Reports</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Reports Cards -->
+            <div class="reports-list" id="reportsList">
+
+                <!-- JavaScript will display reports here -->
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+
+<script>
+(() => {
+  const areaNames=["Gulshan-e-Iqbal","North Nazimabad","Federal B Area","Malir","Korangi","Orangi Town","Landhi","Saddar","Surjani Town"];
+  const mapUrl=n=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(n+", Karachi, Pakistan");
+  const decorate=()=>{
+    document.querySelectorAll("strong,h2,h3,h4,.pill,label,p,span,a").forEach(el=>{
+      if(el.closest("a")||el.dataset.mapDecorated||el.children.length)return;
+      const n=el.textContent.trim().replace(/\s+/g," ");
+      if(!areaNames.includes(n))return;
+      el.dataset.mapDecorated="1";
+      const a=document.createElement("a");a.href=mapUrl(n);a.target="_blank";a.rel="noopener";
+      a.className="location-map-link";a.textContent="View Map ↗";a.setAttribute("aria-label","Open "+n+" in Google Maps");
+      el.insertAdjacentElement("afterend",a);
+    });
+  };
+  document.querySelectorAll(".nav,.main-nav").forEach(nav=>{
+    const isMainNav=nav.classList.contains("main-nav");
+    const host=isMainNav?(nav.closest(".topbar")||nav.parentElement):nav;
+    if(host&&!host.querySelector(".menu-toggle")){
+      const b=document.createElement("button");b.className="menu-toggle";b.type="button";
+      b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Toggle navigation");
+      b.innerHTML="<span></span><span></span><span></span>";
+      b.addEventListener("click",()=>{const open=host.classList.toggle("menu-open");b.setAttribute("aria-expanded",String(open));});
+      host.appendChild(b);
+    }
+  });
+  decorate();new MutationObserver(decorate).observe(document.body,{childList:true,subtree:true});
+  if(!document.querySelector(".sit-footer")){
+    const f=document.createElement("footer");f.className="sit-footer";
+    f.innerHTML='<div class="footer-brand">SIT <span>Pani Alert</span></div><p>Smart water updates, location access and community reporting for Karachi.</p><div class="footer-credit">UI / project reference credit: <strong>SMIT — Saylani Mass IT Training</strong></div><small>© '+new Date().getFullYear()+' SIT Pani Alert. Student project; not an official SMIT or utility service.</small>';
+    document.body.appendChild(f);
+  }
+})();
+</script>
+
+</body>
+
+</html>

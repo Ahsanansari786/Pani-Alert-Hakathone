@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIT Pani Alert | Smart Water Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <section>
+        <nav class="nav">
+            <h1><span class="sit-blue">SIT</span> <span class="pani-green">Pani Alert</span></h1>
+
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="#">Book Tanker</a></li>
+                <li><a href="../Report Issue/index.html">Report Issue</a></li>
+                <li><a href="../alert/index.html">Alerts</a></li>
+                <li><a href="../admin/index.html">Admin</a></li>
+                <li><a href="../features/schedule.html">Smart Features</a></li>
+                <li><a href="../features/service-desk.html">Service Desk</a></li>
+            </ul>
+        </nav>
+    </section>
+    <section class="booking" id="booking">
+
+
+        <div class="booking-heading">
+
+            <h2>Book Your Water Tanker</h2>
+
+            <p>Fill out the form to request a water tanker.</p>
+
+        </div>
+
+
+        <form class="booking-form">
+
+
+            <div class="form-group">
+
+                <label for="name">Full Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="phone">Contact Number</label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="03XXXXXXXXX"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="area">Select Area</label>
+
+                <select id="area" required>
+
+                    <option value="">Choose your area</option>
+
+                    <option>Gulshan-e-Iqbal</option>
+
+                    <option>North Nazimabad</option>
+
+                    <option>Federal B Area</option>
+
+                    <option>Malir</option>
+
+                    <option>Other</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="address">Complete Address</label>
+
+                <textarea
+                    id="address"
+                    placeholder="Enter your complete address"
+                    rows="3"
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="capacity">Tanker Capacity</label>
+
+                <select id="capacity" required>
+
+                    <option value="">Select Tanker Size</option>
+
+                    <option value="1000">1000 Liters</option>
+
+                    <option value="2500">2500 Liters</option>
+
+                    <option value="5000">5000 Liters</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="date">Delivery Date</label>
+
+                <input
+                    type="date"
+                    id="date"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="time">Preferred Time</label>
+
+                <select id="time" required>
+
+                    <option value="">Select Time</option>
+
+                    <option>Morning (6 AM - 12 PM)</option>
+
+                    <option>Afternoon (12 PM - 5 PM)</option>
+
+                    <option>Evening (5 PM - 10 PM)</option>
+
+                </select>
+
+            </div>
+
+
+            <button type="submit" class="booking-btn">
+
+                Book Water Tanker
+
+            </button>
+
+
+            <button
+                type="button"
+                class="cancel-edit-btn"
+                onclick="cancelEditing()"
+                hidden
+            >
+
+                Cancel Editing
+
+            </button>
+
+
+        </form>
+
+    </section>
+
+
+    <!-- Booking History -->
+
+    <section class="history" id="history">
+
+
+        <div class="history-heading">
+
+            <div>
+
+                <h2>Booking History</h2>
+
+                <p>Track all your previous water tanker bookings.</p>
+
+            </div>
+
+
+            <span class="history-count" id="bookingCount">
+
+                0 Bookings
+
+            </span>
+
+        </div>
+
+
+        <div class="history-container" id="historyContainer">
+
+
+            <div class="empty-history">
+
+                <h3>No Bookings Yet!</h3>
+
+                <p>Your water tanker bookings will appear here.</p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+
+<script>
+(() => {
+  const areaNames=["Gulshan-e-Iqbal","North Nazimabad","Federal B Area","Malir","Korangi","Orangi Town","Landhi","Saddar","Surjani Town"];
+  const mapUrl=n=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(n+", Karachi, Pakistan");
+  const decorate=()=>{
+    document.querySelectorAll("strong,h2,h3,h4,.pill,label,p,span,a").forEach(el=>{
+      if(el.closest("a")||el.dataset.mapDecorated||el.children.length)return;
+      const n=el.textContent.trim().replace(/\s+/g," ");
+      if(!areaNames.includes(n))return;
+      el.dataset.mapDecorated="1";
+      const a=document.createElement("a");a.href=mapUrl(n);a.target="_blank";a.rel="noopener";
+      a.className="location-map-link";a.textContent="View Map ↗";a.setAttribute("aria-label","Open "+n+" in Google Maps");
+      el.insertAdjacentElement("afterend",a);
+    });
+  };
+  document.querySelectorAll(".nav,.main-nav").forEach(nav=>{
+    const isMainNav=nav.classList.contains("main-nav");
+    const host=isMainNav?(nav.closest(".topbar")||nav.parentElement):nav;
+    if(host&&!host.querySelector(".menu-toggle")){
+      const b=document.createElement("button");b.className="menu-toggle";b.type="button";
+      b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Toggle navigation");
+      b.innerHTML="<span></span><span></span><span></span>";
+      b.addEventListener("click",()=>{const open=host.classList.toggle("menu-open");b.setAttribute("aria-expanded",String(open));});
+      host.appendChild(b);
+    }
+  });
+  decorate();new MutationObserver(decorate).observe(document.body,{childList:true,subtree:true});
+  if(!document.querySelector(".sit-footer")){
+    const f=document.createElement("footer");f.className="sit-footer";
+    f.innerHTML='<div class="footer-brand">SIT <span>Pani Alert</span></div><p>Smart water updates, location access and community reporting for Karachi.</p><div class="footer-credit">UI / project reference credit: <strong>SMIT — Saylani Mass IT Training</strong></div><small>© '+new Date().getFullYear()+' SIT Pani Alert. Student project; not an official SMIT or utility service.</small>';
+    document.body.appendChild(f);
+  }
+})();
+</script>
+
+</body>
+
+</html>

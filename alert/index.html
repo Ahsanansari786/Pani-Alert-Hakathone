@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Stay updated with water supply notifications, maintenance alerts, and tank level monitoring.">
+
+    <title>SIT SIT Pani Alert | Smart Water Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar-section">
+
+        <nav class="nav" aria-label="Main Navigation">
+
+            <h1><span class="sit-blue">SIT</span> <span class="pani-green">Pani Alert</span></h1>
+
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../booking/index.html">Book Tanker</a></li>
+                <li><a href="../Report Issue/index.html">Report Issue</a></li>
+                <li><a href="#alerts">Alert</a></li>
+                <li><a href="../admin/index.html">Admin</a></li>
+                <li><a href="../features/schedule.html">Smart Features</a></li>
+                <li><a href="../features/service-desk.html">Service Desk</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main>
+
+        <section id="alerts" class="page alerts-section">
+
+            <!-- Animated Background -->
+
+            <div class="water-animation" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+
+            <!-- Section Heading -->
+
+            <div class="section-heading">
+
+                <p class="alert-tag">NOTIFICATION CENTER</p>
+
+                <h1>Alerts & Notifications</h1>
+
+                <p>Stay updated about your water supply.</p>
+
+                <div class="heading-line"></div>
+
+            </div>
+
+
+            <!-- ================= SYSTEM NOTIFICATIONS ================= -->
+
+            <article class="alert-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span class="panel-subtitle">LATEST UPDATES</span>
+                        <h2>System Notifications</h2>
+                    </div>
+
+                    <span class="notification-count">
+                        3 New Alerts
+                    </span>
+
+                </div>
+
+
+                <!-- Water Supply Reminder -->
+
+                <div class="notification">
+
+                    <div class="notification-icon water-icon" aria-hidden="true">
+                        <span class="water-drop"></span>
+                    </div>
+
+                    <div class="notification-content">
+
+                        <strong>Water Supply Reminder</strong>
+
+                        <p>
+                            Check your scheduled water supply and manage
+                            your tanker bookings.
+                        </p>
+
+                        <small>DEMO NOTIFICATION</small>
+
+                    </div>
+
+                    <span class="notification-dot" aria-hidden="true"></span>
+
+                </div>
+
+
+                <!-- Maintenance Notice -->
+
+                <div class="notification">
+
+                    <div class="notification-icon maintenance-icon" aria-hidden="true">
+                        <span class="gear-icon">⚙</span>
+                    </div>
+
+                    <div class="notification-content">
+
+                        <strong>Maintenance Notice</strong>
+
+                        <p>
+                            Maintenance work may temporarily affect water
+                            supply in selected areas.
+                        </p>
+
+                        <small>DEMO NOTIFICATION</small>
+
+                    </div>
+
+                    <span class="notification-dot" aria-hidden="true"></span>
+
+                </div>
+
+
+                <!-- Low Tank Level -->
+
+                <div class="notification">
+
+                    <div class="notification-icon warning-icon" aria-hidden="true">
+                        <span class="warning-mark">!</span>
+                    </div>
+
+                    <div class="notification-content">
+
+                        <strong>Low Tank Level</strong>
+
+                        <p id="tankAlert" aria-live="polite">
+                            Your tank level is currently 65%.
+                        </p>
+
+                        <small>TANK MONITORING DEMO</small>
+
+                    </div>
+
+                    <span class="notification-dot" aria-hidden="true"></span>
+
+                </div>
+
+            </article>
+
+
+            <!-- ================= TANK LEVEL MONITORING ================= -->
+
+            <article class="alert-panel tank-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <span class="panel-subtitle">
+                            LIVE MONITORING DEMO
+                        </span>
+
+                        <h2>Tank Level Control</h2>
+
+                    </div>
+
+                    <div class="tank-icon" aria-hidden="true">
+                        <div class="tank-icon-drop"></div>
+                    </div>
+
+                </div>
+
+
+                <p class="tank-description">
+                    Adjust the tank level to test low-level warnings.
+                </p>
+
+
+                <!-- Tank Progress -->
+
+                <div class="tank-progress">
+
+                    <div class="tank-progress-header">
+
+                        <label for="tankSlider">
+                            Current Tank Level
+                        </label>
+
+                        <strong id="sliderValue">65%</strong>
+
+                    </div>
+
+
+                    <div
+                        class="progress-track"
+                        id="tankProgress"
+                        role="progressbar"
+                        aria-label="Current tank level"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="65"
+                    >
+
+                        <div class="progress-fill" id="progressFill">
+
+                            <div class="water-wave"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Tank Level Slider -->
+
+                <input
+                    type="range"
+                    id="tankSlider"
+                    min="0"
+                    max="100"
+                    value="65"
+                    aria-label="Adjust tank water level"
+                >
+
+
+                <!-- Slider Labels -->
+
+                <div class="slider-labels">
+
+                    <span>0% Empty</span>
+
+                    <span>100% Full</span>
+
+                </div>
+
+
+                <!-- Tank Status -->
+
+                <div class="tank-status" id="tankStatus" aria-live="polite">
+
+                    <span class="status-dot"></span>
+
+                    Tank Level Normal
+
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="script.js"></script>
+
+
+<script>
+(() => {
+  const areaNames=["Gulshan-e-Iqbal","North Nazimabad","Federal B Area","Malir","Korangi","Orangi Town","Landhi","Saddar","Surjani Town"];
+  const mapUrl=n=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(n+", Karachi, Pakistan");
+  const decorate=()=>{
+    document.querySelectorAll("strong,h2,h3,h4,.pill,label,p,span,a").forEach(el=>{
+      if(el.closest("a")||el.dataset.mapDecorated||el.children.length)return;
+      const n=el.textContent.trim().replace(/\s+/g," ");
+      if(!areaNames.includes(n))return;
+      el.dataset.mapDecorated="1";
+      const a=document.createElement("a");a.href=mapUrl(n);a.target="_blank";a.rel="noopener";
+      a.className="location-map-link";a.textContent="View Map ↗";a.setAttribute("aria-label","Open "+n+" in Google Maps");
+      el.insertAdjacentElement("afterend",a);
+    });
+  };
+  document.querySelectorAll(".nav,.main-nav").forEach(nav=>{
+    const isMainNav=nav.classList.contains("main-nav");
+    const host=isMainNav?(nav.closest(".topbar")||nav.parentElement):nav;
+    if(host&&!host.querySelector(".menu-toggle")){
+      const b=document.createElement("button");b.className="menu-toggle";b.type="button";
+      b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Toggle navigation");
+      b.innerHTML="<span></span><span></span><span></span>";
+      b.addEventListener("click",()=>{const open=host.classList.toggle("menu-open");b.setAttribute("aria-expanded",String(open));});
+      host.appendChild(b);
+    }
+  });
+  decorate();new MutationObserver(decorate).observe(document.body,{childList:true,subtree:true});
+  if(!document.querySelector(".sit-footer")){
+    const f=document.createElement("footer");f.className="sit-footer";
+    f.innerHTML='<div class="footer-brand">SIT <span>Pani Alert</span></div><p>Smart water updates, location access and community reporting for Karachi.</p><div class="footer-credit">UI / project reference credit: <strong>SMIT — Saylani Mass IT Training</strong></div><small>© '+new Date().getFullYear()+' SIT Pani Alert. Student project; not an official SMIT or utility service.</small>';
+    document.body.appendChild(f);
+  }
+})();
+</script>
+
+</body>
+
+</html>

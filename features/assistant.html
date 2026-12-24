@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIT Pani Alert | Smart Water Management</title><link rel="stylesheet" href="features.css"></head><body>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="sit-blue">SIT</span> <span class="pani-green">Pani Alert</span></a>
+  <nav class="main-nav">
+    <a href="../index.html">Home</a>
+    <a href="../booking/index.html">Book Tanker</a>
+    <a href="../Report%20Issue/index.html">Report Issue</a>
+    <a href="../alert/index.html">Alerts</a>
+    <a href="../admin/index.html">Admin</a><a href="service-desk.html">Service Desk</a>
+  </nav>
+</header>
+<main class="page-wrap"><section class="hero"><div class="eyebrow">HELP DESK</div><h1>SIT Pani Alert Assistant</h1><p>Get quick guidance on using the water management system.</p></section>
+<div class="card"><div id="chat" class="chatbox"><div class="msg">Assalam-o-Alaikum! I am the SIT Pani Alert help assistant. Ask me about tanker booking, complaints, supply schedules or tank monitoring.</div></div><form id="chatForm" class="actions"><input id="question" placeholder="Type your question..." style="flex:1;min-width:0;padding:12px;border:1px solid var(--border);border-radius:9px" required><button class="btn">Send</button></form><p class="note">This is a rule-based demo assistant, not a live AI service. For urgent supply information, verify with your local water provider.</p></div>
+</main>
+<footer class="site-footer">SIT Pani Alert · Water Management System Karachi</footer><script src="features.js"></script><script>
+const answers=[
+[/book|tanker/i,"Open Book Tanker from the navigation, complete the form and submit it. Your booking appears in Booking History."],
+[/complaint|report|leak/i,"Open Report Issue, describe the issue and submit the report. Use the complaint tracking page or Admin area to review saved records."],
+[/schedule|supply|timing/i,"Open Water Supply Schedule and select your Karachi area. The displayed entries are sample data and should be verified locally."],
+[/tank|level/i,"Open Tank Monitoring to view or update a sample tank reading. Automatic live monitoring requires a physical sensor and backend connection."],
+[/track|status/i,"Open Tanker Tracking and enter the booking ID from your booking history."],
+[/shortage|area|karachi/i,"Open Water Shortage Overview to view illustrative area statuses. These are not official real-time city updates."]
+];
+document.getElementById("chatForm").onsubmit=e=>{e.preventDefault();const q=question.value.trim();if(!q)return;chat.insertAdjacentHTML("beforeend",`<div class="msg user">${esc(q)}</div>`);const found=answers.find(x=>x[0].test(q));const answer=found?found[1]:"I can help with booking a tanker, reporting a water issue, checking supply schedules, tank monitoring and booking tracking. Try asking about one of these topics.";setTimeout(()=>{chat.insertAdjacentHTML("beforeend",`<div class="msg">${esc(answer)}</div>`);chat.scrollTop=chat.scrollHeight;},180);question.value="";chat.scrollTop=chat.scrollHeight;};
+</script>
+<script>
+(() => {
+  const areaNames=["Gulshan-e-Iqbal","North Nazimabad","Federal B Area","Malir","Korangi","Orangi Town","Landhi","Saddar","Surjani Town"];
+  const mapUrl=n=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(n+", Karachi, Pakistan");
+  const decorate=()=>{
+    document.querySelectorAll("strong,h2,h3,h4,.pill,label,p,span,a").forEach(el=>{
+      if(el.closest("a")||el.dataset.mapDecorated||el.children.length)return;
+      const n=el.textContent.trim().replace(/\s+/g," ");
+      if(!areaNames.includes(n))return;
+      el.dataset.mapDecorated="1";
+      const a=document.createElement("a");a.href=mapUrl(n);a.target="_blank";a.rel="noopener";
+      a.className="location-map-link";a.textContent="View Map ↗";a.setAttribute("aria-label","Open "+n+" in Google Maps");
+      el.insertAdjacentElement("afterend",a);
+    });
+  };
+  document.querySelectorAll(".nav,.main-nav").forEach(nav=>{
+    const isMainNav=nav.classList.contains("main-nav");
+    const host=isMainNav?(nav.closest(".topbar")||nav.parentElement):nav;
+    if(host&&!host.querySelector(".menu-toggle")){
+      const b=document.createElement("button");b.className="menu-toggle";b.type="button";
+      b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Toggle navigation");
+      b.innerHTML="<span></span><span></span><span></span>";
+      b.addEventListener("click",()=>{const open=host.classList.toggle("menu-open");b.setAttribute("aria-expanded",String(open));});
+      host.appendChild(b);
+    }
+  });
+  decorate();new MutationObserver(decorate).observe(document.body,{childList:true,subtree:true});
+  if(!document.querySelector(".sit-footer")){
+    const f=document.createElement("footer");f.className="sit-footer";
+    f.innerHTML='<div class="footer-brand">SIT <span>Pani Alert</span></div><p>Smart water updates, location access and community reporting for Karachi.</p><div class="footer-credit">UI / project reference credit: <strong>SMIT — Saylani Mass IT Training</strong></div><small>© '+new Date().getFullYear()+' SIT Pani Alert. Student project; not an official SMIT or utility service.</small>';
+    document.body.appendChild(f);
+  }
+})();
+</script>
+
+</body></html>

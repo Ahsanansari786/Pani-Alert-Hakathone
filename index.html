@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIT Pani Alert | Smart Water Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <section>
+        <nav class="nav">
+            <h1><span class="sit-blue">SIT</span> <span class="pani-green">Pani Alert</span></h1>
+
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="./booking/index.html">Book Tanker</a></li>
+                <li><a href="./Report Issue/index.html">Report Issue</a></li>
+                <li><a href="./alert/index.html">Alerts</a></li>
+                <li><a href="./admin/index.html">Admin</a></li>
+                <li><a href="./features/schedule.html">Smart Features</a></li>
+            </ul>
+        </nav>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="dashboard" id="home">
+        <div>
+            <h3>Water Management System Karachi</h3>
+            <h1>Welcome!</h1>
+            <p>
+                Monitor your water supply and manage your water services.
+            </p>
+        </div>
+    </section>
+
+    <!-- Water Supply Schedule -->
+    <section class="schedule">
+
+    <div class="schedule-heading">
+        <h2>Water Supply Schedule</h2>
+        <p>Check your weekly water supply timings.</p>
+    </div>
+
+    <div class="schedule-container">
+
+        <div class="schedule-card">
+            <h3>Monday - Wednesday - Friday</h3>
+            <h2>06:00 AM - 12:00 PM</h2>
+            <span>Water Available</span>
+        </div>
+
+        <div class="schedule-card">
+            <h3>Tuesday - Thursday - Sunday</h3>
+            <h2>06:00 PM - 12:00 AM</h2>
+            <span>Water Available</span>
+        </div>
+
+        <div class="schedule-card">
+            <h3>Sunday</h3>
+            <h2>Not Scheduled</h2>
+            <span class="unavailable">No Supply</span>
+        </div>
+
+    </div>
+
+    <article class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Area Availability</h2>
+                    <p>Illustrative water supply data</p>
+                </div>
+            </div>
+            <div class="area-grid">
+                <div class="area"><strong>Gulshan-e-Iqbal</strong><span class="available">● Available</span></div>
+                <div class="area"><strong>North Nazimabad</strong><span class="warning">● Limited</span></div>
+                <div class="area"><strong>Federal B Area</strong><span class="available">● Available</span></div>
+                <div class="area"><strong>Malir</strong><span class="danger">● Maintenance</span></div>
+            </div>
+        </article>
+
+</section>
+
+<section style="width:90%;margin:55px auto">
+  <div style="margin-bottom:22px"><h2 style="color:#153b46;font-size:30px;margin-bottom:8px">Smart Water Services</h2><p style="color:#087e8b">Explore additional tools for monitoring and managing water services.</p></div>
+  <div class="feature-hub">
+    <a href="./features/schedule.html"><strong>Water Supply Schedule</strong><span>Area-wise supply timings</span></a>
+    <a href="./features/tank-monitor.html"><strong>Tank Monitoring</strong><span>Tank level dashboard</span></a>
+    <a href="./features/shortage-map.html"><strong>Water Shortage Overview</strong><span>Karachi area status</span></a>
+    <a href="./features/tracking.html"><strong>Tanker Tracking</strong><span>Find your booking status</span></a>
+    <a href="./features/analytics.html"><strong>Analytics Dashboard</strong><span>Booking and report insights</span></a>
+    <a href="./features/notifications.html"><strong>Notifications</strong><span>Updates and alerts</span></a>
+    <a href="./features/profile.html"><strong>User Profile</strong><span>Manage contact details</span></a>
+    <a href="./features/services.html"><strong>Extra Services</strong><span>Emergency requests, addresses and ratings</span></a>
+    <a href="./features/assistant.html"><strong>Water Assistant</strong><span>Quick help and guidance</span></a>
+    <a href="./features/service-desk.html"><strong>Admin Service Desk</strong><span>Manage bookings and complaints</span></a>
+  </div>
+</section>
+<style>
+.feature-hub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.feature-hub a{display:block;background:#fff;padding:22px;border-radius:16px;border:1px solid #dceced;box-shadow:0 8px 25px rgba(8,126,139,.08);transition:.25s}
+.feature-hub a:hover{transform:translateY(-4px);background:#e5f7f5}
+.feature-hub strong{display:block;color:#087e8b;margin-bottom:8px}
+.feature-hub span{font-size:13px;color:#66838a}
+@media(max-width:900px){.feature-hub{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.feature-hub{grid-template-columns:1fr}}
+</style>
+
+
+<script>
+(() => {
+  const areaNames=["Gulshan-e-Iqbal","North Nazimabad","Federal B Area","Malir","Korangi","Orangi Town","Landhi","Saddar","Surjani Town"];
+  const mapUrl=n=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(n+", Karachi, Pakistan");
+  const decorate=()=>{
+    document.querySelectorAll("strong,h2,h3,h4,.pill,label,p,span,a").forEach(el=>{
+      if(el.closest("a")||el.dataset.mapDecorated||el.children.length)return;
+      const n=el.textContent.trim().replace(/\s+/g," ");
+      if(!areaNames.includes(n))return;
+      el.dataset.mapDecorated="1";
+      const a=document.createElement("a");a.href=mapUrl(n);a.target="_blank";a.rel="noopener";
+      a.className="location-map-link";a.textContent="View Map ↗";a.setAttribute("aria-label","Open "+n+" in Google Maps");
+      el.insertAdjacentElement("afterend",a);
+    });
+  };
+  document.querySelectorAll(".nav,.main-nav").forEach(nav=>{
+    const isMainNav=nav.classList.contains("main-nav");
+    const host=isMainNav?(nav.closest(".topbar")||nav.parentElement):nav;
+    if(host&&!host.querySelector(".menu-toggle")){
+      const b=document.createElement("button");b.className="menu-toggle";b.type="button";
+      b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Toggle navigation");
+      b.innerHTML="<span></span><span></span><span></span>";
+      b.addEventListener("click",()=>{const open=host.classList.toggle("menu-open");b.setAttribute("aria-expanded",String(open));});
+      host.appendChild(b);
+    }
+  });
+  decorate();new MutationObserver(decorate).observe(document.body,{childList:true,subtree:true});
+  if(!document.querySelector(".sit-footer")){
+    const f=document.createElement("footer");f.className="sit-footer";
+    f.innerHTML='<div class="footer-brand">SIT <span>Pani Alert</span></div><p>Smart water updates, location access and community reporting for Karachi.</p><div class="footer-credit">UI / project reference credit: <strong>SMIT — Saylani Mass IT Training</strong></div><small>© '+new Date().getFullYear()+' SIT Pani Alert. Student project; not an official SMIT or utility service.</small>';
+    document.body.appendChild(f);
+  }
+})();
+</script>
+
+</body>
+</html>

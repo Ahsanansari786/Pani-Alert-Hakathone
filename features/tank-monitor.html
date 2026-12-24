@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIT Pani Alert | Smart Water Management</title><link rel="stylesheet" href="features.css"></head><body>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="sit-blue">SIT</span> <span class="pani-green">Pani Alert</span></a>
+  <nav class="main-nav">
+    <a href="../index.html">Home</a>
+    <a href="../booking/index.html">Book Tanker</a>
+    <a href="../Report%20Issue/index.html">Report Issue</a>
+    <a href="../alert/index.html">Alerts</a>
+    <a href="../admin/index.html">Admin</a><a href="service-desk.html">Service Desk</a>
+  </nav>
+</header>
+<main class="page-wrap"><section class="hero"><div class="eyebrow">SMART MONITORING</div><h1>Water Tank Monitoring</h1><p>View a tank-level dashboard and update sample readings. Real-time readings require a connected sensor.</p></section>
+<div class="grid">
+ <article class="card"><h3>Home tank level</h3><div class="metric" id="tankValue">75%</div><div class="progress"><span id="tankBar" style="width:75%"></span></div><span class="pill" id="tankStatus">Good level</span><p class="note">Demo control only. Connect a real tank sensor for automatic live readings.</p></article>
+ <article class="card"><h3>Estimated water available</h3><div class="metric" id="litres">750 L</div><p>Based on a sample 1,000-liter tank capacity.</p></article>
+ <article class="card"><h3>Monitoring status</h3><div class="metric">Manual</div><p>Last changed: <span id="lastChanged">Not updated</span></p></article>
+</div>
+<div class="section-title"><h2>Update tank reading</h2><p>Move the slider to simulate a new tank sensor reading.</p></div>
+<div class="card"><div class="field"><label for="tankSlider">Tank level: <strong id="sliderLabel">75%</strong></label><input id="tankSlider" type="range" min="0" max="100" value="75"></div><div class="actions"><button class="btn" id="saveTank">Save reading</button></div></div>
+</main>
+<footer class="site-footer">SIT Pani Alert · Water Management System Karachi</footer><script src="features.js"></script><script>
+const slider=document.getElementById("tankSlider");
+function paintTank(v){document.getElementById("tankValue").textContent=v+"%";document.getElementById("sliderLabel").textContent=v+"%";document.getElementById("tankBar").style.width=v+"%";document.getElementById("litres").textContent=(v*10)+" L";const s=document.getElementById("tankStatus");s.textContent=v<=20?"Low level":v>=90?"Tank almost full":"Good level";s.className="pill "+(v<=20?"danger":v>=90?"warn":"");}
+const saved=Number(localStorage.getItem("paniTankLevel")||75);slider.value=saved;paintTank(saved);
+slider.oninput=()=>paintTank(Number(slider.value));
+document.getElementById("saveTank").onclick=()=>{const v=Number(slider.value);localStorage.setItem("paniTankLevel",v);localStorage.setItem("paniTankUpdated",new Date().toLocaleString());document.getElementById("lastChanged").textContent=localStorage.getItem("paniTankUpdated");paintTank(v);if(v<=20)addNotification("Low tank level","Your saved tank reading is "+v+"%.");toast("Tank reading saved.");};
+document.getElementById("lastChanged").textContent=localStorage.getItem("paniTankUpdated")||"Not updated";
+</script>
+<script>
+(() => {
+  const areaNames=["Gulshan-e-Iqbal","North Nazimabad","Federal B Area","Malir","Korangi","Orangi Town","Landhi","Saddar","Surjani Town"];
+  const mapUrl=n=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(n+", Karachi, Pakistan");
+  const decorate=()=>{
+    document.querySelectorAll("strong,h2,h3,h4,.pill,label,p,span,a").forEach(el=>{
+      if(el.closest("a")||el.dataset.mapDecorated||el.children.length)return;
+      const n=el.textContent.trim().replace(/\s+/g," ");
+      if(!areaNames.includes(n))return;
+      el.dataset.mapDecorated="1";
+      const a=document.createElement("a");a.href=mapUrl(n);a.target="_blank";a.rel="noopener";
+      a.className="location-map-link";a.textContent="View Map ↗";a.setAttribute("aria-label","Open "+n+" in Google Maps");
+      el.insertAdjacentElement("afterend",a);
+    });
+  };
+  document.querySelectorAll(".nav,.main-nav").forEach(nav=>{
+    const isMainNav=nav.classList.contains("main-nav");
+    const host=isMainNav?(nav.closest(".topbar")||nav.parentElement):nav;
+    if(host&&!host.querySelector(".menu-toggle")){
+      const b=document.createElement("button");b.className="menu-toggle";b.type="button";
+      b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Toggle navigation");
+      b.innerHTML="<span></span><span></span><span></span>";
+      b.addEventListener("click",()=>{const open=host.classList.toggle("menu-open");b.setAttribute("aria-expanded",String(open));});
+      host.appendChild(b);
+    }
+  });
+  decorate();new MutationObserver(decorate).observe(document.body,{childList:true,subtree:true});
+  if(!document.querySelector(".sit-footer")){
+    const f=document.createElement("footer");f.className="sit-footer";
+    f.innerHTML='<div class="footer-brand">SIT <span>Pani Alert</span></div><p>Smart water updates, location access and community reporting for Karachi.</p><div class="footer-credit">UI / project reference credit: <strong>SMIT — Saylani Mass IT Training</strong></div><small>© '+new Date().getFullYear()+' SIT Pani Alert. Student project; not an official SMIT or utility service.</small>';
+    document.body.appendChild(f);
+  }
+})();
+</script>
+
+</body></html>

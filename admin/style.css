@@ -1,0 +1,1049 @@
+
+:root {
+    /* Colors */
+    --primary-color: #087e8b;
+    --secondary-color: #0ab6a6;
+    --text-color: #153b46;
+    --white-color: #ffffff;
+    --background-color: #f2f8f9;
+    --hover-color: #e5f7f5;
+
+    /* Dashboard Text Colors */
+    --light-text-color: #d9fffa;
+    --paragraph-color: #eafffc;
+
+    /* Font */
+    --font-family: 'Inter', sans-serif;
+    --logo-size: 28px;
+    --heading-size: 48px;
+    --subheading-size: 16px;
+    --paragraph-size: 17px;
+    --nav-link-size: 14px;
+
+    /* Spacing */
+    --nav-padding: 15px 5%;
+    --dashboard-padding: 50px;
+    --section-margin: 40px auto;
+    --nav-gap: 30px;
+
+    /* Border Radius */
+    --border-radius: 20px;
+
+    /* Shadows */
+    --nav-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+    --dashboard-shadow: 0 8px 25px rgba(8, 126, 139, 0.18);
+
+    /* Transition */
+    --transition: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+.navbar-section {
+    width: 100%;
+}
+
+.nav {
+    width: 100%;
+    min-height: 80px;
+    padding: var(--nav-padding);
+    background: var(--white-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--nav-shadow);
+    position: relative;
+    z-index: 10;
+}
+
+.nav h1 {
+    font-size: var(--logo-size);
+    font-weight: 800;
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+.nav h1 span,
+footer h3 span {
+    color: var(--secondary-color);
+}
+
+.nav ul {
+    display: flex;
+    align-items: center;
+    gap: var(--nav-gap);
+    list-style: none;
+}
+
+.nav ul li a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: var(--nav-link-size);
+    font-weight: 600;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background: var(--secondary-color);
+    transition: var(--transition);
+}
+
+.nav ul li a:hover,
+.nav ul li a.active {
+    color: var(--secondary-color);
+}
+
+.nav ul li a:hover::after,
+.nav ul li a.active::after {
+    width: 100%;
+}
+
+/* =====================================
+   DASHBOARD
+===================================== */
+
+.dashboard {
+    margin: 35px 5%;
+    padding: var(--dashboard-padding);
+    min-height: 240px;
+    border-radius: var(--border-radius);
+
+    background: linear-gradient(
+        120deg,
+        var(--primary-color),
+        var(--secondary-color)
+    );
+
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--dashboard-shadow);
+}
+
+.dashboard-tag {
+    font-size: 12px !important;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--light-text-color) !important;
+    margin-bottom: 15px;
+}
+
+.dashboard h1 {
+    font-size: var(--heading-size);
+    margin-bottom: 15px;
+}
+
+.dashboard h1 span {
+    color: #baffed;
+}
+
+.dashboard p {
+    font-size: var(--paragraph-size);
+    color: var(--paragraph-color);
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+.dashboard-date {
+    background: rgba(255, 255, 255, .16);
+    padding: 25px;
+    border-radius: 15px;
+    min-width: 220px;
+}
+
+.dashboard-date p {
+    font-size: 13px;
+}
+
+.main-container {
+    width: 90%;
+    margin: auto;
+}
+
+/* =====================================
+   SECTION HEADING
+===================================== */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 55px 0 22px;
+    gap: 20px;
+}
+
+.section-heading h2 {
+    font-size: 25px;
+    color: var(--text-color);
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    color: #71868b;
+    font-size: 14px;
+}
+
+/* =====================================
+   OVERVIEW CARDS
+===================================== */
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.overview-card,
+.management-card,
+.maintenance-card,
+.expense-card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .04);
+    border: 1px solid #e9f0f1;
+    transition: var(--transition);
+}
+
+.overview-card:hover,
+.management-card:hover,
+.maintenance-card:hover,
+.expense-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--dashboard-shadow);
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--hover-color);
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
+.overview-card p {
+    font-size: 14px;
+    color: #71868b;
+    margin-bottom: 12px;
+}
+
+.overview-card h2 {
+    color: var(--primary-color);
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.overview-card small {
+    color: #899b9f;
+    font-size: 12px;
+}
+
+/* =====================================
+   PROGRESS BAR
+===================================== */
+
+.progress {
+    width: 100%;
+    height: 8px;
+    background: #e8f2f3;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: var(--secondary-color);
+    transition: width .3s ease;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.add-btn {
+    background: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+.add-btn:hover {
+    background: var(--secondary-color);
+}
+
+/* =====================================
+   TANK MANAGEMENT
+===================================== */
+
+.management-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.management-card h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.status {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.active {
+    background: #e2f8ef;
+    color: #15965b;
+}
+
+.pending {
+    background: #fff4dc;
+    color: #c58b16;
+}
+
+.tank-visual {
+    height: 160px;
+    width: 130px;
+    border: 5px solid #b5d9dc;
+    border-radius: 12px 12px 20px 20px;
+    margin: 25px auto;
+    position: relative;
+    overflow: hidden;
+    background: #f2fafa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tank-water {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 75%;
+    background: linear-gradient(180deg, #48d7c5, #087e8b);
+    transition: height .35s ease;
+}
+
+.tank-percentage {
+    position: relative;
+    z-index: 1;
+    color: white;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.tank-info p {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf2f3;
+    font-size: 13px;
+}
+
+.tank-info strong {
+    color: var(--primary-color);
+    text-align: right;
+}
+
+/* =====================================
+   MANAGEMENT FORMS
+===================================== */
+
+.card-description {
+    color: #829397;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.management-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.management-card label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.management-card input,
+.management-card select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce9eb;
+    border-radius: 8px;
+    outline: none;
+    font-family: var(--font-family);
+    font-size: 13px;
+}
+
+.management-card input:focus,
+.management-card select:focus {
+    border-color: var(--secondary-color);
+}
+
+.management-card button {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 8px;
+}
+
+.management-card button:hover {
+    background: var(--secondary-color);
+}
+
+/* =====================================
+   USAGE CARDS
+===================================== */
+
+.usage-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.usage-card {
+    background: white;
+    border: 1px solid #e9f0f1;
+    border-radius: 13px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.usage-icon {
+    width: 45px;
+    height: 45px;
+    background: var(--hover-color);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+}
+
+.usage-card h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.usage-card p {
+    color: #899b9f;
+    font-size: 12px;
+}
+
+.usage-card strong {
+    margin-left: auto;
+    color: var(--primary-color);
+}
+
+/* =====================================
+   WATER EXPENSES
+===================================== */
+
+/* Expense Summary Grid */
+
+.expense-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 22px;
+    width: 100%;
+    margin-top: 20px;
+    align-items: stretch;
+}
+
+/* Total Monthly Expenses */
+
+.expense-summary {
+    background: linear-gradient(
+        120deg,
+        var(--primary-color),
+        var(--secondary-color)
+    );
+
+    color: white;
+    padding: 30px;
+    border-radius: 18px;
+    min-height: 178px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .04);
+}
+
+.expense-summary p {
+    font-size: 15px;
+    margin: 0;
+    color: white;
+}
+
+.expense-summary h1 {
+    font-size: 30px;
+    margin: 0;
+    font-weight: 700;
+}
+
+.expense-summary span {
+    font-size: 13px;
+    color: var(--light-text-color);
+}
+
+/* Individual Expense Cards */
+
+.expense-card {
+    background: var(--white-color);
+    padding: 28px;
+    border-radius: 18px;
+    min-height: 178px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+
+    border: 1px solid #e9f0f1;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .04);
+    transition: var(--transition);
+}
+
+.expense-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--dashboard-shadow);
+}
+
+.expense-card p {
+    font-size: 15px;
+    color: #71868b;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.expense-card h2 {
+    font-size: 25px;
+    color: var(--primary-color);
+    margin: 0;
+}
+
+/* Add New Expense Form */
+
+.expense-form {
+    width: 100%;
+    max-width: 850px;
+    margin-top: 28px;
+    padding: 32px;
+    border-radius: 18px;
+    background: var(--white-color);
+    border: 1px solid #e9f0f1;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .04);
+}
+
+.expense-form h3 {
+    font-size: 23px;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.expense-form .card-description {
+    font-size: 14px;
+    color: #829397;
+    margin-bottom: 28px;
+    line-height: 1.6;
+}
+
+/* Expense Form Layout */
+
+.expense-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.expense-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.expense-form input,
+.expense-form select {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 22px;
+
+    border: 1px solid #dce9eb;
+    border-radius: 10px;
+    outline: none;
+
+    font-family: var(--font-family);
+    font-size: 14px;
+    color: var(--text-color);
+    background: white;
+
+    transition: var(--transition);
+}
+
+.expense-form input:focus,
+.expense-form select:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(10, 182, 166, .10);
+}
+
+/* Save Expense Button */
+
+.expense-form button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 5px;
+
+    background: var(--primary-color);
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--font-family);
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.expense-form button:hover {
+    background: var(--secondary-color);
+}
+
+/* Cancel Edit Button */
+
+.expense-form .cancel-btn {
+    background: #71868b;
+    margin-top: 12px;
+}
+
+.expense-form .cancel-btn:hover {
+    background: #536c72;
+}
+
+/* Expense History */
+
+#expenseList {
+    margin-top: 20px;
+}
+
+#expenseList .history-row {
+    padding: 22px 5px;
+}
+
+/* =====================================
+   MAINTENANCE
+===================================== */
+
+.maintenance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.maintenance-card h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.maintenance-card p {
+    font-size: 12px;
+    color: #899b9f;
+    margin-bottom: 18px;
+}
+
+/* =====================================
+   HISTORY
+===================================== */
+
+.history-card {
+    background: white;
+    border-radius: 15px;
+    padding: 10px 25px;
+    border: 1px solid #e9f0f1;
+}
+
+.history-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0;
+    border-bottom: 1px solid #edf2f3;
+}
+
+.history-row:last-child {
+    border-bottom: none;
+}
+
+.history-icon {
+    width: 45px;
+    height: 45px;
+    flex: 0 0 45px;
+    background: var(--hover-color);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+}
+
+.history-detail h4 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.history-detail p {
+    font-size: 12px;
+    color: #899b9f;
+}
+
+.history-row > strong {
+    margin-left: auto;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.positive {
+    color: #15965b;
+}
+
+.negative {
+    color: #e17b45;
+}
+
+/* =====================================
+   JAVASCRIPT FUNCTIONALITY STYLES
+===================================== */
+
+.activity-form {
+    max-width: 650px;
+}
+
+.activity-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.activity-form label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.activity-form input,
+.activity-form select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce9eb;
+    border-radius: 8px;
+    outline: none;
+    font-family: var(--font-family);
+}
+
+.activity-form input:focus,
+.activity-form select:focus {
+    border-color: var(--secondary-color);
+}
+
+.activity-form button,
+.cancel-btn {
+    background: var(--primary-color);
+    color: white;
+    border: 0;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background: #71868b !important;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.empty-state {
+    padding: 25px;
+    color: #899b9f;
+    text-align: center;
+}
+
+.history-actions {
+    display: flex;
+    gap: 7px;
+    margin-left: 12px;
+}
+
+.small-btn {
+    border: 0;
+    border-radius: 7px;
+    padding: 8px 11px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.edit-btn {
+    color: var(--primary-color);
+    background: var(--hover-color);
+}
+
+.delete-btn {
+    color: #b42318;
+    background: #fff0ee;
+}
+
+.source-card h3 {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.source-card > p {
+    min-height: 35px;
+    line-height: 1.5;
+}
+
+.dashboard-date #todayDate {
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+
+    .overview-grid,
+    .expense-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .expense-summary {
+        grid-column: span 2;
+    }
+
+    .maintenance-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard {
+        gap: 25px;
+    }
+
+    .dashboard h1 {
+        font-size: 36px;
+    }
+
+    .expense-form {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .nav {
+        flex-direction: column;
+        gap: 18px;
+        padding: 18px 5%;
+    }
+
+    .nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .dashboard {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px;
+    }
+
+    .dashboard-date {
+        width: 100%;
+    }
+
+    .dashboard h1 {
+        font-size: 30px;
+    }
+
+    .dashboard p {
+        font-size: 14px;
+    }
+
+    .management-grid,
+    .overview-grid,
+    .usage-grid,
+    .expense-grid,
+    .maintenance-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .expense-summary {
+        grid-column: span 1;
+    }
+
+    .expense-card,
+    .expense-summary {
+        min-height: 140px;
+        padding: 24px;
+    }
+
+    .expense-form {
+        padding: 22px;
+        margin-top: 20px;
+    }
+
+    .expense-form h3 {
+        font-size: 21px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .history-card {
+        padding: 8px 14px;
+    }
+
+    .history-row {
+        flex-wrap: wrap;
+    }
+
+    .history-actions {
+        margin-left: auto;
+    }
+}
+
+
+/* Additional responsive safeguards */
+* { box-sizing: border-box; }
+img, video, iframe { max-width: 100%; }
+body { overflow-x: hidden; }
+
+@media (max-width: 650px) {
+    .management-grid, .overview-grid, .usage-grid, .expense-grid,
+    .maintenance-grid, .overview-cards, .stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .expense-summary { grid-column: auto; }
+    .history-row { gap: 10px; }
+    .history-detail { min-width: 0; overflow-wrap: anywhere; }
+    .history-row > strong { margin-left: auto; }
+    .history-actions { width: 100%; margin: 8px 0 0; }
+    .history-actions button { flex: 1; }
+    .activity-form { width: 100%; }
+    .activity-form input, .activity-form select { min-width: 0; }
+}
+
+
+/* SIT Pani Alert · SMIT-inspired navy + green system */
+:root{
+ --primary-color:#123b63 !important; --secondary-color:#78b82a !important;
+ --text-color:#142b42 !important; --background-color:#f4f7f2 !important;
+ --hover-color:#edf6df !important; --success-color:#4b9b43 !important;
+ --nav-shadow:0 8px 26px rgba(15,45,70,.09) !important;
+}
+body{background:#f4f7f2!important;color:#142b42}
+.nav,.topbar,.navbar-section{background:#fff!important;border-bottom:1px solid #e5ecdf}
+.nav h1,.brand{color:#123b63!important}
+.nav h1 span,.brand span{color:#78b82a!important}
+.nav ul li a,.main-nav a{font-weight:700}
+.nav ul li a:hover,.main-nav a:hover{color:#68a821!important}
+.dashboard,.hero{background:linear-gradient(125deg,#10385f 0%,#15547a 58%,#78b82a 150%)!important}
+button,.btn,.report-btn,.booking-btn{background:#123b63!important}
+button:hover,.btn:hover,.report-btn:hover,.booking-btn:hover{background:#78b82a!important}
+.card,.panel,.schedule-card,.report-container,.history-container,.management-card,.overview-card{border-color:#e3eadc}
+.location-map-link{display:inline-flex;align-items:center;margin:5px 0 0 9px;padding:4px 9px;border-radius:20px;background:#edf6df;color:#245a22!important;font-size:11px;font-weight:800;text-decoration:none!important;white-space:nowrap}
+.location-map-link:hover{background:#78b82a;color:#fff!important}
+.menu-toggle{display:none;border:0;border-radius:9px;padding:10px;background:#123b63;cursor:pointer}
+.menu-toggle span{display:block;width:22px;height:2px;background:#fff;margin:4px}
+.sit-footer{margin-top:55px;padding:34px 5% 25px;background:#102f4d;color:#e9f1e5;text-align:center}
+.sit-footer .footer-brand{font-size:23px;font-weight:900;letter-spacing:-.5px;color:#fff}
+.sit-footer .footer-brand span{color:#8bc541}
+.sit-footer p{margin:8px auto;color:#c7d8c8;font-size:13px}
+.sit-footer .footer-credit{margin:14px 0;color:#d9e9ce;font-size:13px}
+.sit-footer small{color:#a9bdc8;font-size:11px}
+@media(max-width:850px){
+ .nav,.topbar{position:relative;flex-wrap:wrap;gap:12px}
+ .menu-toggle{display:block;margin-left:auto}
+ .nav ul,.main-nav{display:none!important;flex-basis:100%;width:100%;flex-direction:column;align-items:stretch;gap:0!important}
+ .nav.menu-open ul,.topbar.menu-open .main-nav,.topbar:has(.menu-toggle[aria-expanded="true"]) .main-nav{display:flex!important}
+ .nav ul li a,.main-nav a{display:block;padding:11px 12px;border-top:1px solid #edf0e9}
+ .main-nav{padding:0}
+}
+
+@media(max-width:850px){
+ .topbar{display:flex;flex-wrap:wrap;align-items:center}
+ .topbar .menu-toggle{display:block;margin-left:auto}
+ .topbar .main-nav{display:none!important;flex-basis:100%;width:100%;flex-direction:column;align-items:stretch;gap:0!important}
+ .topbar.menu-open .main-nav{display:flex!important}
+ .nav.menu-open ul{display:flex!important}
+}
+
+
+/* Navbar brand color lockup */
+.nav h1 .sit-blue, .topbar .brand .sit-blue, .brand .sit-blue { color:#123b63 !important; }
+.nav h1 .pani-green, .topbar .brand .pani-green, .brand .pani-green { color:#78b82a !important; }

@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>SIT SIT Pani Alert | Smart Water Management</title><link rel="stylesheet" href="features.css"></head><body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="sit-blue">SIT</span> <span class="pani-green">Pani Alert</span></a>
+  <nav class="main-nav">
+    <a href="../index.html">Home</a><a href="../booking/index.html">Book Tanker</a>
+    <a href="../Report%20Issue/index.html">Report Issue</a><a href="../alert/index.html">Alerts</a>
+    <a href="../admin/index.html">Admin</a><a href="service-desk.html">Service Desk</a>
+  </nav>
+</header>
+<main class="page-wrap"><section class="hero"><div class="eyebrow">EXTRA SERVICES</div><h1>Emergency & User Services</h1><p>Manage saved delivery addresses, send local emergency requests and rate your tanker service.</p></section>
+<div class="grid">
+ <article class="card"><h3>Emergency water request</h3><p>Save an urgent request locally so it can be reviewed by the service team.</p>
+ <form id="emergencyForm" style="margin-top:14px"><div class="form-grid">
+  <div class="field"><label>Area</label><select id="emArea"><option>Gulshan-e-Iqbal</option><option>North Nazimabad</option><option>Federal B Area</option><option>Malir</option><option>Korangi</option><option>Orangi Town</option></select></div>
+  <div class="field"><label>Urgency</label><select id="emUrgency"><option>High</option><option>Critical</option><option>Normal</option></select></div>
+  <div class="field full"><label>Details</label><textarea id="emDetails" rows="3" required placeholder="Explain why water is urgently needed"></textarea></div>
+ </div><div class="actions"><button class="btn">Submit request</button></div></form></article>
+ <article class="card"><h3>Save delivery addresses</h3><p>Keep more than one delivery address for your bookings.</p>
+ <form id="addressForm" style="margin-top:14px"><div class="field"><label>Address label</label><input id="addressLabel" required placeholder="Home, Office, etc."></div><div class="field" style="margin-top:12px"><label>Full address</label><textarea id="addressValue" rows="2" required></textarea></div><div class="actions"><button class="btn">Add address</button></div></form>
+ <div id="addresses" class="list" style="margin-top:14px"></div></article>
+</div>
+<div class="section-title"><h2>Service feedback</h2><p>Rate your tanker experience. Feedback is saved in this browser.</p></div>
+<div class="card"><form id="ratingForm"><div class="form-grid"><div class="field"><label>Booking ID (optional)</label><input id="ratingBooking" placeholder="Booking ID"></div><div class="field"><label>Rating</label><select id="ratingValue"><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Average</option><option value="2">2 - Poor</option><option value="1">1 - Very poor</option></select></div><div class="field full"><label>Feedback</label><textarea id="ratingText" rows="3" placeholder="Share your feedback"></textarea></div></div><div class="actions"><button class="btn">Submit feedback</button></div></form><div id="ratingHistory" class="list" style="margin-top:18px"></div></div>
+<div class="section-title"><h2>Emergency request history</h2></div><div id="emergencyHistory" class="list"></div>
+<p class="note">These requests, addresses and ratings are stored in this browser only. They are not sent to a water utility or tanker provider. Payment processing is not enabled; never enter card or banking details here.</p>
+</main><footer class="site-footer">SIT Pani Alert · Water Management System Karachi</footer><script src="features.js"></script><script>
+const $=id=>document.getElementById(id);
+function renderAddresses(){const a=store.get("paniAddresses",[]);$("addresses").innerHTML=a.length?a.map((x,i)=>`<div class="list-item"><div><strong>${esc(x.label)}</strong><p>${esc(x.address)}</p></div><button class="btn danger" data-address="${i}">Remove</button></div>`).join(""):'<p class="note">No saved addresses yet.</p>';document.querySelectorAll("[data-address]").forEach(b=>b.onclick=()=>{const a=store.get("paniAddresses",[]);a.splice(Number(b.dataset.address),1);store.set("paniAddresses",a);renderAddresses();});}
+function renderEmergencies(){const a=store.get("paniEmergencyRequests",[]);$("emergencyHistory").innerHTML=a.length?a.map(x=>`<div class="list-item"><div><strong>${esc(x.area)} · ${esc(x.urgency)} priority</strong><p>${esc(x.details)} · ${esc(x.date)}</p></div><span class="pill warn">Submitted locally</span></div>`).join(""):'<div class="card"><p>No emergency requests yet.</p></div>';}
+function renderRatings(){const a=store.get("paniRatings",[]);$("ratingHistory").innerHTML=a.length?a.map(x=>`<div class="list-item"><div><strong>${"★".repeat(x.rating)}${"☆".repeat(5-x.rating)}</strong><p>${esc(x.feedback||"No written feedback")} · ${esc(x.date)}</p></div></div>`).join(""):'<p class="note">No feedback submitted yet.</p>';}
+$("addressForm").onsubmit=e=>{e.preventDefault();const a=store.get("paniAddresses",[]);a.push({label:$("addressLabel").value,address:$("addressValue").value});store.set("paniAddresses",a);e.target.reset();renderAddresses();toast("Address saved on this device.");};
+$("emergencyForm").onsubmit=e=>{e.preventDefault();const a=store.get("paniEmergencyRequests",[]);a.unshift({area:$("emArea").value,urgency:$("emUrgency").value,details:$("emDetails").value,date:new Date().toLocaleString()});store.set("paniEmergencyRequests",a);addNotification("Emergency request saved","A local emergency request was recorded.");e.target.reset();renderEmergencies();toast("Request saved locally.");};
+$("ratingForm").onsubmit=e=>{e.preventDefault();const a=store.get("paniRatings",[]);a.unshift({booking:$("ratingBooking").value,rating:Number($("ratingValue").value),feedback:$("ratingText").value,date:new Date().toLocaleString()});store.set("paniRatings",a);e.target.reset();renderRatings();toast("Feedback saved.");};
+renderAddresses();renderEmergencies();renderRatings();
+</script>
+<script>
+(() => {
+  const areaNames=["Gulshan-e-Iqbal","North Nazimabad","Federal B Area","Malir","Korangi","Orangi Town","Landhi","Saddar","Surjani Town"];
+  const mapUrl=n=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(n+", Karachi, Pakistan");
+  const decorate=()=>{
+    document.querySelectorAll("strong,h2,h3,h4,.pill,label,p,span,a").forEach(el=>{
+      if(el.closest("a")||el.dataset.mapDecorated||el.children.length)return;
+      const n=el.textContent.trim().replace(/\s+/g," ");
+      if(!areaNames.includes(n))return;
+      el.dataset.mapDecorated="1";
+      const a=document.createElement("a");a.href=mapUrl(n);a.target="_blank";a.rel="noopener";
+      a.className="location-map-link";a.textContent="View Map ↗";a.setAttribute("aria-label","Open "+n+" in Google Maps");
+      el.insertAdjacentElement("afterend",a);
+    });
+  };
+  document.querySelectorAll(".nav,.main-nav").forEach(nav=>{
+    const isMainNav=nav.classList.contains("main-nav");
+    const host=isMainNav?(nav.closest(".topbar")||nav.parentElement):nav;
+    if(host&&!host.querySelector(".menu-toggle")){
+      const b=document.createElement("button");b.className="menu-toggle";b.type="button";
+      b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Toggle navigation");
+      b.innerHTML="<span></span><span></span><span></span>";
+      b.addEventListener("click",()=>{const open=host.classList.toggle("menu-open");b.setAttribute("aria-expanded",String(open));});
+      host.appendChild(b);
+    }
+  });
+  decorate();new MutationObserver(decorate).observe(document.body,{childList:true,subtree:true});
+  if(!document.querySelector(".sit-footer")){
+    const f=document.createElement("footer");f.className="sit-footer";
+    f.innerHTML='<div class="footer-brand">SIT <span>Pani Alert</span></div><p>Smart water updates, location access and community reporting for Karachi.</p><div class="footer-credit">UI / project reference credit: <strong>SMIT — Saylani Mass IT Training</strong></div><small>© '+new Date().getFullYear()+' SIT Pani Alert. Student project; not an official SMIT or utility service.</small>';
+    document.body.appendChild(f);
+  }
+})();
+</script>
+
+</body></html>

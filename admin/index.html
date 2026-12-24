@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage household water supply, tank levels, usage and expenses.">
+
+    <title>SIT Pani Alert | Smart Water Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar-section">
+    <nav class="nav">
+        <h1><span class="sit-blue">SIT</span> <span class="pani-green">Pani Alert</span></h1>
+
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../booking/index.html">Book Tanker</a></li>
+            <li><a href="../Report Issue/index.html">Report Issue</a></li>
+            <li><a href="../alert/index.html">Alert</a></li>
+                <li><a href="../features/schedule.html">Smart Features</a></li>
+                <li><a href="../features/service-desk.html">Service Desk</a></li>
+            <li><a href="#">Admin</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="dashboard">
+    <div>
+        <p class="dashboard-tag">HOME WATER MANAGEMENT</p>
+
+        <h1>Manage Your <span>Home Water</span></h1>
+
+        <p>
+            Monitor your household water supply, tank levels,
+            daily consumption and monthly expenses in one place.
+        </p>
+    </div>
+
+    <div class="dashboard-date">
+        <h3>My Home Dashboard</h3>
+        <p>Water Management System</p>
+        <p id="todayDate"></p>
+    </div>
+</section>
+
+<main class="main-container">
+
+    <div class="section-heading">
+        <div>
+            <h2>Water Overview</h2>
+            <p>Complete overview of your household water.</p>
+        </div>
+    </div>
+
+    <div class="overview-grid">
+
+        <div class="overview-card">
+            <div class="card-icon">💧</div>
+            <p>Current Tank Level</p>
+            <h2 id="overviewTankPercent">75%</h2>
+
+            <div class="progress">
+                <div class="progress-fill tank-fill" id="overviewTankBar"></div>
+            </div>
+
+            <small id="overviewTankLitres">750 / 1000 Liters</small>
+        </div>
+
+        <div class="overview-card">
+            <div class="card-icon">🚰</div>
+            <p>Water Consumption</p>
+            <h2 id="todayUsage">0 L</h2>
+            <small>Today's recorded usage</small>
+        </div>
+
+        <div class="overview-card">
+            <div class="card-icon">🚛</div>
+            <p>Total Water Received</p>
+            <h2 id="totalReceived">0 L</h2>
+            <small>This month</small>
+        </div>
+
+        <div class="overview-card">
+            <div class="card-icon">💰</div>
+            <p>Monthly Expenses</p>
+            <h2 id="monthlyExpenses">Rs. 0</h2>
+            <small>Water related expenses</small>
+        </div>
+
+    </div>
+
+    <div class="section-heading">
+        <div>
+            <h2>Tank Management</h2>
+            <p>Monitor and update your home water storage.</p>
+        </div>
+
+        <a href="#tank-form" class="add-btn">+ Update Tank</a>
+    </div>
+
+    <div class="management-grid">
+
+        <div class="management-card">
+
+            <div class="card-top">
+                <h3 id="tankNameDisplay">Main Water Tank</h3>
+                <span class="status active" id="tankStatus">Active</span>
+            </div>
+
+            <div class="tank-visual">
+                <div class="tank-water" id="tankWater"></div>
+                <div class="tank-percentage" id="tankPercent">75%</div>
+            </div>
+
+            <div class="tank-info">
+                <p>
+                    Capacity
+                    <strong id="tankCapacityDisplay">1000 Liters</strong>
+                </p>
+
+                <p>
+                    Available Water
+                    <strong id="tankCurrentDisplay">750 Liters</strong>
+                </p>
+
+                <p>
+                    Empty Space
+                    <strong id="tankEmptyDisplay">250 Liters</strong>
+                </p>
+            </div>
+
+        </div>
+
+        <div class="management-card" id="tank-form">
+
+            <h3>Update Water Tank</h3>
+            <p class="card-description">Enter the latest tank information.</p>
+
+            <form id="tankForm">
+
+                <label for="tankName">Tank Name</label>
+                <input id="tankName" type="text" value="Main Water Tank" required>
+
+                <label for="tankCapacity">Total Capacity (Liters)</label>
+                <input id="tankCapacity" type="number" min="1" value="1000" required>
+
+                <label for="tankCurrent">Current Water (Liters)</label>
+                <input id="tankCurrent" type="number" min="0" value="750" required>
+
+                <button type="submit">Update Tank</button>
+
+            </form>
+        </div>
+
+    </div>
+
+    <div class="section-heading">
+        <div>
+            <h2>Water Sources</h2>
+            <p>Track the water received from different sources.</p>
+        </div>
+    </div>
+
+    <div class="overview-grid source-grid">
+
+        <div class="overview-card source-card">
+            <div class="card-icon">🏙️</div>
+            <h3>Government Supply</h3>
+            <p>Water received from local supply.</p>
+            <h2 id="governmentTotal">0 L</h2>
+            <small>This month</small>
+        </div>
+
+        <div class="overview-card source-card">
+            <div class="card-icon">🚛</div>
+            <h3>Water Tanker</h3>
+            <p>Water purchased through tankers.</p>
+            <h2 id="tankerTotal">0 L</h2>
+            <small>This month</small>
+        </div>
+
+        <div class="overview-card source-card">
+            <div class="card-icon">🔄</div>
+            <h3>Other Sources</h3>
+            <p>Other household water sources.</p>
+            <h2 id="otherTotal">0 L</h2>
+            <small>This month</small>
+        </div>
+
+    </div>
+
+    <div class="section-heading">
+        <div>
+            <h2>Record Water Activity</h2>
+            <p>Add water received or household consumption.</p>
+        </div>
+    </div>
+
+    <div class="management-card activity-form">
+
+        <form id="waterForm">
+
+            <label for="activityType">Activity Type</label>
+
+            <select id="activityType" required>
+                <option value="received">Water Received</option>
+                <option value="usage">Water Consumption</option>
+            </select>
+
+            <label for="waterSource">Source / Usage Category</label>
+
+            <select id="waterSource" required>
+                <option value="Tanker">Tanker</option>
+                <option value="Government Supply">Government Supply</option>
+                <option value="Other">Other</option>
+                <option value="Bathroom">Bathroom</option>
+                <option value="Kitchen">Kitchen</option>
+                <option value="Laundry">Laundry</option>
+                <option value="Cleaning">Cleaning</option>
+            </select>
+
+            <label for="waterLitres">Quantity (Liters)</label>
+            <input
+                id="waterLitres"
+                type="number"
+                min="1"
+                placeholder="Enter liters"
+                required
+            >
+
+            <button type="submit">Save Water Activity</button>
+
+        </form>
+    </div>
+
+    <div class="section-heading">
+        <div>
+            <h2>Water Expenses</h2>
+            <p>Keep track of your water-related payments.</p>
+        </div>
+
+        <a href="#expense-form" class="add-btn">+ Add Expense</a>
+    </div>
+
+    <div class="expense-grid">
+
+        <div class="expense-summary">
+            <p>Total Monthly Expenses</p>
+            <h1 id="expenseTotal">Rs. 0</h1>
+            <span>Current Month</span>
+        </div>
+
+        <div class="expense-card">
+            <p>🚛 Tanker Charges</p>
+            <h2 id="tankerExpense">Rs. 0</h2>
+        </div>
+
+        <div class="expense-card">
+            <p>💡 Electricity</p>
+            <h2 id="electricityExpense">Rs. 0</h2>
+        </div>
+
+        <div class="expense-card">
+            <p>🔧 Maintenance / Other</p>
+            <h2 id="otherExpense">Rs. 0</h2>
+        </div>
+
+    </div>
+
+    <div class="management-card expense-form" id="expense-form">
+
+        <h3 id="expenseFormTitle">Add New Expense</h3>
+        <p class="card-description">Record your household water expenses.</p>
+
+        <form id="expenseForm">
+
+            <label for="expenseTitle">Expense Title</label>
+            <input
+                id="expenseTitle"
+                type="text"
+                placeholder="e.g. Water Tanker"
+                required
+            >
+
+            <label for="expenseCategory">Expense Category</label>
+
+            <select id="expenseCategory" required>
+                <option value="Tanker Charges">Tanker Charges</option>
+                <option value="Electricity">Electricity</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Water Bill">Water Bill</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="expenseAmount">Amount (PKR)</label>
+            <input
+                id="expenseAmount"
+                type="number"
+                min="1"
+                placeholder="Enter amount"
+                required
+            >
+
+            <label for="expenseDate">Expense Date</label>
+            <input id="expenseDate" type="date" required>
+
+            <button type="submit" id="expenseSubmit">Save Expense</button>
+
+            <button type="button" id="cancelEdit" class="cancel-btn hidden">
+                Cancel Edit
+            </button>
+
+        </form>
+    </div>
+
+    <div class="section-heading">
+        <div>
+            <h2>Maintenance Management</h2>
+            <p>Manage your water system maintenance activities.</p>
+        </div>
+    </div>
+
+    <div class="maintenance-grid">
+
+        <div class="maintenance-card">
+            <div class="card-icon">🧽</div>
+            <h3>Tank Cleaning</h3>
+            <p>Keep your water tank clean regularly.</p>
+            <span class="status pending">Schedule Check</span>
+        </div>
+
+        <div class="maintenance-card">
+            <div class="card-icon">⚙️</div>
+            <h3>Water Motor</h3>
+            <p>Check motor performance and connections.</p>
+            <span class="status active">Routine Check</span>
+        </div>
+
+        <div class="maintenance-card">
+            <div class="card-icon">🔩</div>
+            <h3>Pipes & Connections</h3>
+            <p>Inspect pipes for leaks and damage.</p>
+            <span class="status active">Routine Check</span>
+        </div>
+
+    </div>
+
+    <div class="section-heading">
+        <div>
+            <h2>Water Activity History</h2>
+            <p>All recorded water activities and expenses.</p>
+        </div>
+    </div>
+
+    <div class="history-card" id="historyList">
+        <p class="empty-state">No activity recorded yet.</p>
+    </div>
+
+    <div class="section-heading">
+        <div>
+            <h2>Expense History</h2>
+            <p>Edit or remove a saved expense.</p>
+        </div>
+    </div>
+
+    <div class="history-card" id="expenseList">
+        <p class="empty-state">No expenses added yet.</p>
+    </div>
+
+</main>
+<script src="script.js"></script>
+
+
+<script>
+(() => {
+  const areaNames=["Gulshan-e-Iqbal","North Nazimabad","Federal B Area","Malir","Korangi","Orangi Town","Landhi","Saddar","Surjani Town"];
+  const mapUrl=n=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(n+", Karachi, Pakistan");
+  const decorate=()=>{
+    document.querySelectorAll("strong,h2,h3,h4,.pill,label,p,span,a").forEach(el=>{
+      if(el.closest("a")||el.dataset.mapDecorated||el.children.length)return;
+      const n=el.textContent.trim().replace(/\s+/g," ");
+      if(!areaNames.includes(n))return;
+      el.dataset.mapDecorated="1";
+      const a=document.createElement("a");a.href=mapUrl(n);a.target="_blank";a.rel="noopener";
+      a.className="location-map-link";a.textContent="View Map ↗";a.setAttribute("aria-label","Open "+n+" in Google Maps");
+      el.insertAdjacentElement("afterend",a);
+    });
+  };
+  document.querySelectorAll(".nav,.main-nav").forEach(nav=>{
+    const isMainNav=nav.classList.contains("main-nav");
+    const host=isMainNav?(nav.closest(".topbar")||nav.parentElement):nav;
+    if(host&&!host.querySelector(".menu-toggle")){
+      const b=document.createElement("button");b.className="menu-toggle";b.type="button";
+      b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Toggle navigation");
+      b.innerHTML="<span></span><span></span><span></span>";
+      b.addEventListener("click",()=>{const open=host.classList.toggle("menu-open");b.setAttribute("aria-expanded",String(open));});
+      host.appendChild(b);
+    }
+  });
+  decorate();new MutationObserver(decorate).observe(document.body,{childList:true,subtree:true});
+  if(!document.querySelector(".sit-footer")){
+    const f=document.createElement("footer");f.className="sit-footer";
+    f.innerHTML='<div class="footer-brand">SIT <span>Pani Alert</span></div><p>Smart water updates, location access and community reporting for Karachi.</p><div class="footer-credit">UI / project reference credit: <strong>SMIT — Saylani Mass IT Training</strong></div><small>© '+new Date().getFullYear()+' SIT Pani Alert. Student project; not an official SMIT or utility service.</small>';
+    document.body.appendChild(f);
+  }
+})();
+</script>
+
+</body>
+</html>
